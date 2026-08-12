@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-background: #0f172a;
+  --color-primary: #5eead4;
+  --color-text-main: #e2e8f0;
+  --color-text-muted: #94a3b8;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-main font-sans selection:bg-primary/30 selection:text-primary;
+  }
+}
+
+@layer utilities {
+  .nav-link {
+    @apply flex items-center py-3 transition-all duration-300;
+  }
+  
+  .nav-link-line {
+    @apply mr-4 h-px w-8 bg-slate-600 transition-all group-hover:w-16 group-hover:bg-slate-200 group-focus-visible:w-16 group-focus-visible:bg-slate-200 motion-reduce:transition-none;
+  }
+  
+  .nav-link-text {
+    @apply text-xs font-bold uppercase tracking-widest text-slate-500 group-hover:text-slate-200 group-focus-visible:text-slate-200;
+  }
+  
+  .nav-link.active .nav-link-line {
+    @apply w-16 bg-slate-200;
+  }
+  
+  .nav-link.active .nav-link-text {
+    @apply text-slate-200;
+  }
+}
