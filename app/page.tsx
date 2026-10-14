@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import AboutSection from "@/app/_components/AboutSection";
 import ArchiveView from "@/app/_components/ArchiveView";
 import ContactSection from "@/app/_components/ContactSection";
-import ExperienceSection from "@/app/_components/ExperienceSection";
+//import ExperienceSection from "@/app/_components/ExperienceSection";
 import ProjectsSection from "@/app/_components/ProjectsSection";
 import Sidebar from "@/app/_components/Sidebar";
 import SkillsSection from "@/app/_components/SkillsSection";
 
-const sections = ["about", "skills", "projects", "experience", "contact"];
+const sections = ["about", "skills", "projects", "contact"];
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("about");
@@ -41,7 +41,7 @@ export default function Home() {
         if (!element) continue;
         if (scrollPosition >= element.offsetTop) {
           nextActiveSection = section;
-        }
+        } 
       }
 
       setActiveSection(nextActiveSection);
@@ -85,7 +85,6 @@ export default function Home() {
             <AboutSection />
             <SkillsSection />
             <ProjectsSection onShowArchive={() => setShowArchive(true)} />
-            <ExperienceSection />
             <ContactSection />
           </main>
         </div>
